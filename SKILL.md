@@ -51,7 +51,8 @@ Giới hạn: CapCut không gõ được công thức toán, nên công thức v
 ## 4. Sửa video sau khi đã làm
 - Đổi lời đọc 1 bước: sửa `doc` của bước đó → chạy lại. Chỉ bước đó đọc lại giọng.
 - Đổi chữ/số/công thức trên hình: sửa khối trong `hien` → chạy lại (giọng không đổi, không tốn lượt).
-- Đổi kênh, màu: `kenh.ten/phu/nhan/logo`, `kenh.mau` (vd `{"chinh":"#ff5fa2","phu":"#9b7bff"}`).
+- Đổi kênh, màu: `kenh.ten/phu/nhan/logo`, `kenh.mau` (vd `{"chinh":"#ff5fa2","phu":"#9b7bff"}`). Mọi màu trong khung ăn theo `kenh.mau` (cả `bg1/bg2/panel/panel2/line/line2/chu/mo/chu_nut`); nhớ đổi luôn `mau_to` trong các bước. Cỡ dòng phụ góc trái: `mau.phu_co`/`phu_gian`/`phu_mau`.
+- Số điện thoại màn kết: `ket.sdt` (+ `ket.nhan_sdt`, mặc định "LIÊN HỆ").
 - Đổi giọng: `giong.nha_cung` + `giong.giong_vieneu` (tên giọng) / `giong.giong_eleven` (voice id) / `giong.giong_edge`; `giong.toc_do` (0.9–1.15).
 - Đổi tên người hướng dẫn: `kenh.ten` (vd "THẦY CAI VIỆT LONG"), `ket.tieu_de`, `ket.chu_tat` (chữ trong vòng tròn màn kết, vd "VL"), `ket.anh` (ảnh chân dung nếu có).
 

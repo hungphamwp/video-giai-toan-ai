@@ -3,7 +3,7 @@
 Skill cho Claude Code làm **video dọc giải bài toán** (TikTok / Reels / Shorts, 1–3 phút) từ ảnh hoặc chữ của đề. Ra file MP4 hoàn chỉnh và **bản dựng CapCut từng lớp** để tự sửa chữ, giọng, nhạc.
 
 - Claude đọc đề, giải, tự kiểm rồi viết kịch bản theo mạch: móc câu → đề bài → cách làm sai → bẫy ở đâu → lời giải đúng → kết luận → mẹo nhớ.
-- Giọng đọc tiếng Việt tự nhiên bằng ElevenLabs (có key), hoặc edge-tts miễn phí.
+- Giọng đọc tiếng Việt: VieNeu-TTS chạy ngay trên máy (miễn phí, `caidat.sh --vieneu`), ElevenLabs (có key, model tiếng Việt `eleven_v4`), hoặc edge-tts.
 - Công thức KaTeX, bảng giá trị, biểu đồ cột, thẻ dữ kiện có icon, đều hiện đúng lúc giọng đọc tới.
 - Phụ đề tô từng chữ đang đọc, đề bài tô sáng câu đang nói, có hiệu ứng âm thanh.
 - Mọi thứ nằm trong 1 file kịch bản JSON. Sửa 1 bước thì chỉ bước đó đọc lại giọng.

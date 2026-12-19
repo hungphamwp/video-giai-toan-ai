@@ -280,7 +280,7 @@ function dungKhoi(b,host,L){
 }
 function dungKet(k,c){
   const el=$('#ket');
-  el.innerHTML=(k.anh?`<img class="av" src="${k.anh}">`:`<div class="av">${esc((c.ten||'?').trim()[0])}</div>`)+
+  el.innerHTML=(k.anh?`<img class="av" src="${k.anh}">`:`<div class="av" style="font-size:${(k.chu_tat||'').length>1?84:110}px">${esc(k.chu_tat||(c.ten||'?').trim()[0])}</div>`)+
    `<div class="t1">${md(k.tieu_de||c.ten||'')}</div><div class="t2">${md(k.chu||'')}</div>`+(k.nut?`<div class="nut">${esc(k.nut)}</div>`:'');
 }
 

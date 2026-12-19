@@ -46,19 +46,24 @@ def doc_env(thu_muc):
 def eleven(text, voice, model, toc_do, truoc, sau, ra_mp3):
     import requests
     key = os.environ["ELEVENLABS_API_KEY"]
-    body = {"text": text, "model_id": model,
-            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25,
-                               "use_speaker_boost": True, "speed": toc_do}}
-    if truoc:
-        body["previous_text"] = truoc
-    if sau:
-        body["next_text"] = sau
-    for lan in range(3):
+    # BẮT BUỘC model có tiếng Việt (eleven_v4, eleven_v3, flash/turbo_v2_5). eleven_multilingual_v2 KHÔNG có
+    # tiếng Việt → đọc ra giọng tây. Luôn gửi language_code "vi".
+    body = {"text": text, "model_id": model, "language_code": "vi",
+            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "speed": toc_do}}
+    if model.endswith("v2_5"):
+        body["voice_settings"].update({"style": 0.25, "use_speaker_boost": True})
+        if truoc:
+            body["previous_text"] = truoc
+        if sau:
+            body["next_text"] = sau
+    for lan in range(4):
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
-                          headers={"xi-api-key": key}, json=body, timeout=120)
+                          headers={"xi-api-key": key}, json=body, timeout=180)
         if r.status_code == 200:
             break
-        if lan == 2 or r.status_code in (401, 402, 403):
+        if r.status_code == 400 and "voice_settings" in body:     # model không nhận tham số giọng → bỏ đi
+            body.pop("voice_settings"); continue
+        if lan == 3 or r.status_code in (401, 402, 403):
             sys.exit(f"ElevenLabs lỗi {r.status_code}: {r.text[:300]}")
         time.sleep(3)
     d = r.json()
@@ -143,6 +148,58 @@ def edge(text, voice, toc_do, ra_mp3):
     return words
 
 
+def vieneu_py():
+    """python có cài vieneu: biến VGT_VIENEU_PY → venv của skill → ~/websites/vieneu-tts/.venv"""
+    ung = [os.environ.get("VGT_VIENEU_PY"), sys.executable, str(Path.home() / ".cache/vieneu/venv/bin/python")]
+    for py in ung:
+        if py and Path(py).exists() and subprocess.run([py, "-c", "import vieneu"], capture_output=True).returncode == 0:
+            return py
+    sys.exit("Chưa cài VieNeu-TTS. Chạy: bash scripts/caidat.sh --vieneu  (hoặc đặt VGT_VIENEU_PY)")
+
+
+def uoc_moc_tu(text, pcm):
+    """VieNeu không trả mốc từng từ → ước lượng: khớp dấu câu với các khoảng lặng dài nhất, rồi chia từ theo độ dài chữ"""
+    import numpy as np
+    dai = len(pcm) / SR
+    toks = text.split()
+    if not toks:
+        return []
+    # khoảng lặng (cửa sổ 20ms)
+    w = int(0.02 * SR); n = len(pcm) // w
+    e = np.sqrt((pcm[:n * w].reshape(n, w) ** 2).mean(1)) if n else np.zeros(1)
+    im = e < max(0.008, e.max() * 0.04)
+    gaps, i = [], 0
+    while i < n:
+        if im[i]:
+            j = i
+            while j < n and im[j]:
+                j += 1
+            if i > 0 and j < n and (j - i) * 0.02 >= 0.09:
+                gaps.append(((j - i) * 0.02, i * 0.02, j * 0.02))
+            i = j
+        else:
+            i += 1
+    # vị trí ranh giới dấu câu bên trong
+    bien = [k for k, t in enumerate(toks[:-1]) if re.search(r"[,.;:!?…]$", t)]
+    chon = sorted(sorted(gaps, reverse=True)[:len(bien)], key=lambda g: g[1])
+    doan_t, a = [], 0.0
+    if len(chon) == len(bien):
+        for g in chon:
+            doan_t.append((a, g[1])); a = g[2]
+        doan_t.append((a, dai)); cat = [-1] + bien + [len(toks) - 1]
+    else:
+        doan_t = [(0.0, dai)]; cat = [-1, len(toks) - 1]
+    words = []
+    for (t0, t1), k0, k1 in zip(doan_t, cat[:-1], cat[1:]):
+        ws = toks[k0 + 1:k1 + 1]
+        tong = sum(len(x) + 1 for x in ws) or 1
+        t = t0
+        for x in ws:
+            d = (t1 - t0) * (len(x) + 1) / tong
+            words.append({"w": x, "a": t, "b": t + d * 0.92}); t += d
+    return words
+
+
 def thoi_luong(p):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(p)],
                          capture_output=True, text=True).stdout.strip()
@@ -175,13 +232,35 @@ def tao_giong(cac_buoc, cfg, out, nha_cung):
     toc = float(cfg.get("toc_do", 1.0))
     if nha_cung == "eleven":
         voice = cfg.get("giong_eleven", "kyWPawcLE727zSyf3yY6")
-        model = cfg.get("model_eleven", "eleven_multilingual_v2")
+        model = cfg.get("model_eleven", "eleven_v4")
+        if model in ("eleven_multilingual_v2", "eleven_turbo_v2", "eleven_flash_v2"):
+            log(f"{model} không có tiếng Việt → đổi sang eleven_v4"); model = "eleven_v4"
+    elif nha_cung == "vieneu":
+        voice = cfg.get("giong_vieneu", "Hải Đăng"); model = ""
     else:
-        voice = cfg.get("giong_edge", "vi-VN-NamMinhNeural")
+        voice = cfg.get("giong_edge", "vi-VN-NamMinhNeural"); model = ""
+    if nha_cung == "vieneu":       # đọc gộp các bước chưa có trong 1 lần nạp model
+        can = []
+        for i, b in enumerate(cac_buoc):
+            text = b["doc"].strip()
+            h = hashlib.md5(json.dumps([nha_cung, voice, toc, text, ""], ensure_ascii=False).encode()).hexdigest()[:10]
+            if not (gdir / f"b{i:02d}-{h}.json").exists():
+                can.append({"text": text, "out": str(gdir / f"b{i:02d}-{h}.wav"), "voice": voice, "js": str(gdir / f"b{i:02d}-{h}.json"), "mp3": str(gdir / f"b{i:02d}-{h}.mp3")})
+        if can:
+            log(f"VieNeu đọc {len(can)} bước (giọng {voice})…")
+            dsf = gdir / "_vieneu.json"; dsf.write_text(json.dumps(can, ensure_ascii=False))
+            subprocess.run([vieneu_py(), str(Path(__file__).with_name("giong_vieneu.py")), str(dsf)], check=True)
+            for c in can:
+                af = f"atempo={toc}" if abs(toc - 1) > 0.01 else "anull"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", c["out"], "-af", af, "-b:a", "192k", c["mp3"]], check=True)
+                Path(c["out"]).unlink()
+                x, _ = cat_lang(doc_pcm(Path(c["mp3"])))
+                Path(c["js"]).write_text(json.dumps(uoc_moc_tu(c["text"], x), ensure_ascii=False))
+            dsf.unlink()
     kq = []
     for i, b in enumerate(cac_buoc):
         text = b["doc"].strip()
-        h = hashlib.md5(json.dumps([nha_cung, voice, toc, text], ensure_ascii=False).encode()).hexdigest()[:10]
+        h = hashlib.md5(json.dumps([nha_cung, voice, toc, text, model if nha_cung == "eleven" else ""], ensure_ascii=False).encode()).hexdigest()[:10]
         mp3, js = gdir / f"b{i:02d}-{h}.mp3", gdir / f"b{i:02d}-{h}.json"
         if not (mp3.exists() and js.exists()):
             log(f"đọc bước {i + 1}/{len(cac_buoc)}: {text[:50]}…")
@@ -195,6 +274,8 @@ def tao_giong(cac_buoc, cfg, out, nha_cung):
         words = gan_chu_goc(json.loads(js.read_text()), text)
         x = doc_pcm(mp3)
         x, cut = cat_lang(x)
+        if nha_cung == "vieneu":
+            cut = 0.0
         for w in words:
             w["a"] = max(0.0, w["a"] - cut)
             w["b"] = max(w["a"] + 0.05, w["b"] - cut)
@@ -637,7 +718,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("kich_ban")
     ap.add_argument("--ra", help="thư mục kết quả (mặc định: cạnh kịch bản, theo tên)")
-    ap.add_argument("--giong", choices=["eleven", "edge", "tu-dong"], default="tu-dong")
+    ap.add_argument("--giong", choices=["vieneu", "eleven", "edge", "tu-dong"], default="tu-dong")
     ap.add_argument("--anh-kiem", action="store_true", help="chỉ chụp ảnh cuối mỗi bước để duyệt")
     ap.add_argument("--capcut", action="store_true", help="xuất thêm bản dựng CapCut từng lớp")
     ap.add_argument("--chi-capcut", action="store_true", help="chỉ làm bản CapCut, không render bản MP4 có phụ đề")
@@ -655,7 +736,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     nha = a.giong
     if nha == "tu-dong":
-        nha = "eleven" if os.environ.get("ELEVENLABS_API_KEY") else "edge"
+        nha = kb.get("giong", {}).get("nha_cung") or ("eleven" if os.environ.get("ELEVENLABS_API_KEY") else "edge")
     log(f"giọng: {nha}")
     cfg = kb.get("giong", {})
     buoc = [b for sc in kb["canh"] for b in sc["buoc"]]

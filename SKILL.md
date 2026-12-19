@@ -11,7 +11,10 @@ Từ 1 đề toán ra 1 video dọc hoàn chỉnh. Mọi thứ nằm trong **1 f
 ```bash
 bash <skill>/scripts/caidat.sh        # tạo venv ở ~/.cache/video-giai-toan-ai/venv (playwright, edge-tts, pycapcut)
 ```
-Cần `python3` và `ffmpeg`. Muốn giọng ElevenLabs thì đặt `ELEVENLABS_API_KEY=...` vào `~/.config/video-giai-toan-ai/.env` hoặc file `.env` cạnh kịch bản. Không có key thì tự dùng edge-tts (miễn phí, giọng kém tự nhiên hơn).
+Cần `python3` và `ffmpeg`. Chọn giọng bằng `giong.nha_cung` trong kịch bản hoặc cờ `--giong`:
+- **`vieneu`**: giọng Việt chạy ngay trên máy, miễn phí, không cần key. Cài thêm `bash caidat.sh --vieneu`. Giọng gợi ý: "Hải Đăng" (nam Bắc), "Thiện Minh", "Quốc Tuấn", "Ngọc Huyền" (nữ Bắc), "Thùy Dung" (nữ Nam). Đọc 20 bước mất khoảng 30 giây. VieNeu không trả mốc từng từ, nên script tự ước lượng theo khoảng lặng và dấu câu: phụ đề karaoke khớp tương đối.
+- **`eleven`**: ElevenLabs, rõ chữ nhất và có mốc từng từ chính xác. Cần `ELEVENLABS_API_KEY` trong `~/.config/video-giai-toan-ai/.env` hoặc file `.env` cạnh kịch bản. BẮT BUỘC dùng model có tiếng Việt (mặc định `eleven_v4`, gửi `language_code: vi`). `eleven_multilingual_v2` KHÔNG có tiếng Việt, đọc ra giọng tây (đã dính lỗi này 19/12).
+- **`edge`**: edge-tts, miễn phí nhưng giọng máy hơn, mạng hay chập chờn.
 Lệnh chạy: `PY=~/.cache/video-giai-toan-ai/venv/bin/python; $PY <skill>/scripts/tao_video.py <kich-ban.json> [tuỳ chọn]`
 
 ## 1. Quy trình (làm đủ, đúng thứ tự)
@@ -28,7 +31,7 @@ Lệnh chạy: `PY=~/.cache/video-giai-toan-ai/venv/bin/python; $PY <skill>/scri
 | `--anh-kiem` | chỉ chụp ảnh cuối mỗi bước + ảnh tổng hợp, không render |
 | `--capcut` | thêm bản dựng CapCut (render thêm 1 lượt không phụ đề) |
 | `--chi-capcut` | chỉ làm bản CapCut |
-| `--giong eleven\|edge` | ép nhà cung cấp giọng (mặc định: có key thì ElevenLabs) |
+| `--giong vieneu\|eleven\|edge` | ép nhà cung cấp giọng (mặc định: `giong.nha_cung` trong kịch bản, không có thì có key ElevenLabs → eleven, không thì edge) |
 | `--nhac file.mp3 --am-nhac 0.1` | nhạc nền, tự giảm khi có giọng, mờ đầu/cuối |
 | `--den 20` | chỉ render 20 giây đầu để thử |
 | `--luong 2` | số luồng render (1–4; máy yếu để 1–2) |
@@ -49,11 +52,15 @@ Giới hạn: CapCut không gõ được công thức toán, nên công thức v
 - Đổi lời đọc 1 bước: sửa `doc` của bước đó → chạy lại. Chỉ bước đó đọc lại giọng.
 - Đổi chữ/số/công thức trên hình: sửa khối trong `hien` → chạy lại (giọng không đổi, không tốn lượt).
 - Đổi kênh, màu: `kenh.ten/phu/nhan/logo`, `kenh.mau` (vd `{"chinh":"#ff5fa2","phu":"#9b7bff"}`).
-- Đổi giọng: `giong.giong_eleven` (voice id) hoặc `giong.giong_edge` (`vi-VN-NamMinhNeural` / `vi-VN-HoaiMyNeural`), `giong.toc_do` (0.9–1.15).
+- Đổi giọng: `giong.nha_cung` + `giong.giong_vieneu` (tên giọng) / `giong.giong_eleven` (voice id) / `giong.giong_edge`; `giong.toc_do` (0.9–1.15).
+- Đổi tên người hướng dẫn: `kenh.ten` (vd "THẦY CAI VIỆT LONG"), `ket.tieu_de`, `ket.chu_tat` (chữ trong vòng tròn màn kết, vd "VL"), `ket.anh` (ảnh chân dung nếu có).
 
 ## 5. Bẫy đã gặp
+- VieNeu 3.8 lỗi `'Tokenizer' object has no attribute 'encode'` với tokenizers 1.0 → cài `tokenizers<0.22` (caidat.sh đã ghim).
+- Kiểm giọng không cần nghe: cho whisper-cli chép lại 2–3 bước, chữ ra lộn xộn là giọng sai ngôn ngữ hoặc đọc kém.
 - edge-tts hay chập chờn, thỉnh thoảng từ chối tham số tốc độ: script tự thử lại, rồi đọc tốc độ thường và tăng tốc bằng ffmpeg.
 - ElevenLabs trả mốc thời gian dạng bỏ dấu: script tự ghép lại đúng chữ gốc để phụ đề có dấu và `khi` khớp được.
 - Công thức trong lời đọc: TTS đọc ký hiệu rất tệ. Lời đọc (`doc`) viết theo cách nói ("3 x cộng y bằng 15"), còn phụ đề hiển thị thì ghi ở `phu_de` bằng `$...$`.
 - Số lượng trong chữ hiển thị viết bằng chữ số (vd "4 phương án", không viết thành chữ).
 - Đề dài: khung đề tự nhỏ chữ cho vừa. Đặt `de_bai.thu_gon_sau` để khung đề thu nhỏ sau chương đọc đề, nhường chỗ cho lời giải.
+

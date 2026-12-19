@@ -1,11 +1,13 @@
 {
   "ten": "Bai 5 Toan 9 HN - Thay Pi mua may tinh",
   "kenh": {
-    "ten": "TOÁN 9 DỄ HIỂU",
-    "phu": "GIẢI ĐỀ CÙNG AI",
+    "ten": "THẦY CAI VIỆT LONG",
+    "phu": "TOÁN THCS – THPT",
     "nhan": "ĐỀ SỞ HÀ NỘI · HK1"
   },
   "giong": {
+    "nha_cung": "vieneu",
+    "giong_vieneu": "Hải Đăng",
     "giong_eleven": "kyWPawcLE727zSyf3yY6",
     "giong_edge": "vi-VN-NamMinhNeural",
     "toc_do": 1.05
@@ -211,9 +213,10 @@
     }
   ],
   "ket": {
-    "tieu_de": "TOÁN 9 DỄ HIỂU",
+    "tieu_de": "THẦY CAI VIỆT LONG",
+    "chu_tat": "VL",
     "chu": "Theo dõi để xem lời giải các câu khó trong đề Sở tiếp theo",
     "nut": "Theo dõi ngay",
-    "doc": "Theo dõi kênh để xem lời giải các câu khó tiếp theo nhé."
+    "doc": "Theo dõi thầy Cai Việt Long để xem lời giải các câu khó tiếp theo nhé."
   }
 }

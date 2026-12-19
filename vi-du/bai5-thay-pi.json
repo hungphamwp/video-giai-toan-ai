@@ -1,0 +1,219 @@
+{
+  "ten": "Bai 5 Toan 9 HN - Thay Pi mua may tinh",
+  "kenh": {
+    "ten": "TOÁN 9 DỄ HIỂU",
+    "phu": "GIẢI ĐỀ CÙNG AI",
+    "nhan": "ĐỀ SỞ HÀ NỘI · HK1"
+  },
+  "giong": {
+    "giong_eleven": "kyWPawcLE727zSyf3yY6",
+    "giong_edge": "vi-VN-NamMinhNeural",
+    "toc_do": 1.05
+  },
+  "de_bai": {
+    "nhan": "BÀI V · 0,5 điểm",
+    "thu_gon_sau": "Đề bài",
+    "noi_dung": "Để chuẩn bị sơ kết học kì I, thầy Pi dự kiến mua máy tính cầm tay và ba lô để làm phần thưởng cho học sinh có thành tích xuất sắc. Nhân dịp khai trương, cửa hàng áp dụng chương trình tặng quà: khi mua mỗi chiếc máy tính cầm tay được tặng 2 quyển vở, mua mỗi chiếc ba lô được tặng 1 quyển vở và tổng giá trị quà tặng không vượt quá 5% tổng số tiền mua máy tính cầm tay và ba lô. Biết rằng giá một chiếc máy tính cầm tay là 600 nghìn đồng, giá một chiếc ba lô là 200 nghìn đồng và giá một quyển vở là 12 nghìn đồng. Để sử dụng hết số tiền 3 triệu đồng, thầy Pi cần mua bao nhiêu chiếc máy tính cầm tay và bao nhiêu chiếc ba lô để tổng số quyển vở được tặng là nhiều nhất?"
+  },
+  "canh": [
+    {
+      "ten": "Câu cuối",
+      "buoc": [
+        {
+          "doc": "Câu cuối đề kiểm tra học kỳ 1 Toán 9 của Sở Hà Nội. Đọc thì dễ, nhưng rất nhiều bạn mất nửa điểm chỉ vì một chữ.",
+          "hien": [
+            {"loai": "tieu_de", "chu": "CÂU CUỐI ĐỀ SỞ\nBẪY Ở CHỮ 5%", "phu": "BÀI V · 0,5 ĐIỂM · TOÁN THỰC TẾ"},
+            {"loai": "icon", "icon": ["calculator", "+", "backpack", "→", "notebook-pen", "?"], "khi": "rất nhiều bạn"}
+          ]
+        }
+      ]
+    },
+    {
+      "ten": "Đề bài",
+      "buoc": [
+        {
+          "doc": "Mỗi máy tính giá 600 nghìn, được tặng 2 quyển vở.",
+          "to_de": ["mỗi chiếc máy tính cầm tay được tặng 2 quyển vở", "giá một chiếc máy tính cầm tay là 600 nghìn đồng"],
+          "mau_to": "rgba(56,224,200,.32)",
+          "hien": [
+            {"loai": "the", "the": [
+              {"icon": "calculator", "chu": "**Máy tính:** 600 nghìn/chiếc\ntặng **2 quyển vở**"},
+              {"icon": "backpack", "chu": "**Ba lô:** 200 nghìn/chiếc\ntặng **1 quyển vở**"},
+              {"icon": "notebook-pen", "chu": "**Vở:** 12 nghìn/quyển"},
+              {"icon": "gift", "chu": "Tổng giá trị quà\n==không vượt quá 5%==", "mau": "var(--cam)"}
+            ], "khi_dong": ["mỗi máy tính", "@1:mỗi ba lô", "@1:mỗi quyển vở", "@2:tổng giá trị quà"]}
+          ]
+        },
+        {
+          "doc": "Mỗi ba lô giá 200 nghìn, được tặng 1 quyển. Mỗi quyển vở trị giá 12 nghìn.",
+          "to_de": ["mua mỗi chiếc ba lô được tặng 1 quyển vở", "giá một chiếc ba lô là 200 nghìn đồng", "giá một quyển vở là 12 nghìn đồng"],
+          "mau_to": "rgba(56,224,200,.32)",
+          "hien": []
+        },
+        {
+          "doc": "Và đây là chi tiết quan trọng nhất: tổng giá trị quà tặng không vượt quá 5% tổng số tiền mua hàng.",
+          "to_de": ["tổng giá trị quà tặng không vượt quá 5% tổng số tiền mua máy tính cầm tay và ba lô"],
+          "hien": []
+        },
+        {
+          "doc": "Thầy Pi tiêu hết đúng 3 triệu. Hỏi mua thế nào để được nhiều vở nhất?",
+          "to_de": ["Để sử dụng hết số tiền 3 triệu đồng", "tổng số quyển vở được tặng là nhiều nhất"],
+          "hien": [
+            {"loai": "khung", "chu": "Tiêu hết **3 triệu** → nhiều vở nhất?", "mau": "xanh", "khi": "tiêu hết"}
+          ]
+        }
+      ]
+    },
+    {
+      "ten": "Cách làm sai",
+      "buoc": [
+        {
+          "doc": "Nhiều bạn làm thế này. Tiêu hết 3 triệu nên 3 x cộng y bằng 15. Số vở là 2 x cộng y.",
+          "phu_de": "Tiêu hết 3 triệu nên $3x + y = 15$. Số vở là $2x + y$.",
+          "hien": [
+            {"loai": "nhan", "chu": "Cách làm của nhiều bạn", "mau": "do"},
+            {"loai": "chu", "chu": ["Tiêu hết 3 triệu nên $3x + y = 15$", "Số vở được tặng: $2x + y$"], "khi_dong": ["tiêu hết", "số vở"]}
+          ]
+        },
+        {
+          "doc": "Quà không quá 5% nên 2 x cộng y nhỏ hơn hoặc bằng 12 phẩy 5. Kết hợp lại, ra đúng một đáp án: 3 máy tính, 6 ba lô.",
+          "phu_de": "Quà không quá 5% nên $2x + y \\le 12{,}5$ → ra đúng 1 đáp án: 3 máy tính, 6 ba lô.",
+          "hien": [
+            {"loai": "chu", "chu": ["Quà không quá 5% nên ==$2x + y \\le 12{,}5$==", "Thay $y = 15 - 3x$: $15 - x \\le 12{,}5 \\Rightarrow x \\ge 3$"], "khi_dong": ["quà không quá", "kết hợp lại"]},
+            {"loai": "khung", "chu": "Chỉ 1 đáp án: $x = 3,\\ y = 6$ ?", "mau": "cam", "khi": "ra đúng một đáp án"}
+          ]
+        },
+        {
+          "doc": "Nghe rất hợp lý. Nhưng đáp án này chỉ được 1 phần, vì đề có tới 4 phương án đúng.",
+          "hien": [
+            {"loai": "khung", "chu": "Đáp án đúng có **4 phương án** ✗", "mau": "do", "khi": "4 phương án"}
+          ]
+        }
+      ]
+    },
+    {
+      "ten": "Bẫy ở đâu?",
+      "buoc": [
+        {
+          "doc": "Sai ở chỗ: điều kiện 5% không phải là điều kiện mua hàng.",
+          "to_de": ["tổng giá trị quà tặng không vượt quá 5% tổng số tiền mua máy tính cầm tay và ba lô"],
+          "hien": [
+            {"loai": "sai", "chu": "2x + y \\le 12{,}5", "ghi_chu": "KHÔNG phải điều kiện mua hàng!"}
+          ]
+        },
+        {
+          "doc": "Thầy Pi muốn mua kiểu nào cũng được. Còn 5% là giới hạn số vở mà cửa hàng phát ra.",
+          "hien": [
+            {"loai": "so_do", "trai": {"tieu_de": "THẦY PI MUA", "icon": ["calculator", "backpack"], "chu": "mua kiểu nào cũng được"},
+             "phai": {"tieu_de": "CỬA HÀNG TẶNG", "icon": "gift", "chu": "giới hạn số vở **phát ra**"}, "khi": "thầy pi muốn"}
+          ]
+        },
+        {
+          "doc": "5% của 3 triệu là 150 nghìn, chia 12 nghìn được 12 phẩy 5. Vậy dù mua thế nào, tối đa chỉ được 12 quyển.",
+          "phu_de": "5% của 3 triệu = 150 nghìn, chia 12 nghìn được 12,5 → dù mua thế nào, tối đa 12 quyển.",
+          "hien": [
+            {"loai": "cong_thuc", "chu": ["5\\% \\cdot 3000 = 150 \\text{ (nghìn)}", "150 : 12 = 12{,}5 \\text{ (quyển)}"], "khi_dong": ["5% của", "chia 12"]},
+            {"loai": "khung", "chu": "Mua kiểu nào: **tối đa 12 quyển**", "mau": "vang", "khi": "dù mua thế nào"}
+          ]
+        },
+        {
+          "doc": "Ví dụ mua 15 chiếc ba lô. Theo lý thuyết được 15 quyển, nhưng cửa hàng cắt bớt 3, thực nhận 12 quyển. Phương án mua vẫn hợp lệ.",
+          "xoa": true,
+          "hien": [
+            {"loai": "nhan", "chu": "Ví dụ: mua 15 chiếc ba lô", "mau": "xanh"},
+            {"loai": "hang_icon", "icon": "backpack", "so": 15, "khi": "theo lý thuyết"},
+            {"loai": "hang_icon", "icon": "notebook-pen", "so": 15, "cat": 12, "mau": "var(--vang)", "khi": "theo lý thuyết", "cat_khi": "cắt bớt"},
+            {"loai": "chu", "giua": true, "chu": ["Lý thuyết: *15 quyển* → thực nhận: **12 quyển**"], "khi_dong": ["thực nhận"]},
+            {"loai": "khung", "chu": "Phương án mua **vẫn hợp lệ** ✓", "mau": "xanh", "khi": "vẫn hợp lệ"}
+          ]
+        }
+      ]
+    },
+    {
+      "ten": "Lời giải đúng",
+      "buoc": [
+        {
+          "doc": "Giờ làm đúng theo đáp án của Sở. Bước 1: gọi M là số vở được tặng. M nhỏ hơn hoặc bằng 12 phẩy 5, mà M là số tự nhiên nên M nhỏ hơn hoặc bằng 12.",
+          "phu_de": "Bước 1: gọi $M$ là số vở được tặng. $M \\le 12{,}5$, mà $M \\in \\mathbb{N}$ nên $M \\le 12$.",
+          "hien": [
+            {"loai": "nhan", "chu": "Lời giải đúng · đáp án của Sở", "mau": "vang"},
+            {"loai": "chu", "chu": ["**Bước 1.** Gọi $M$ là số quyển vở được tặng."], "khi": "bước 1"},
+            {"loai": "cong_thuc", "chu": ["M \\le 5\\% \\cdot 3000 : 12 = 12{,}5"], "khi": "m nhỏ hơn"},
+            {"loai": "khung", "chu": "$M \\in \\mathbb{N}$ nên $M \\le 12$", "mau": "xanh", "khi": "số tự nhiên"}
+          ]
+        },
+        {
+          "doc": "Bước 2: gọi x, y là số máy tính và số ba lô. Ta có 600 x cộng 200 y bằng 3000, tức 3 x cộng y bằng 15, nên x chỉ từ 0 đến 5.",
+          "phu_de": "Bước 2: $600x + 200y = 3000 \\Rightarrow 3x + y = 15 \\Rightarrow 0 \\le x \\le 5$.",
+          "hien": [
+            {"loai": "chu", "chu": ["**Bước 2.** Gọi $x, y$ là số máy tính và số ba lô $(x, y \\in \\mathbb{N})$."], "khi": "bước 2"},
+            {"loai": "cong_thuc", "chu": ["600x + 200y = 3000 \\Rightarrow 3x + y = 15", "\\Rightarrow 0 \\le x \\le 5"], "khi_dong": ["ta có", "nên x"]}
+          ]
+        },
+        {
+          "doc": "Bước 3: lập bảng. Chú ý x, y được bằng 0. Số vở theo lý thuyết là 2 x cộng y: 15, 14, 13, 12, 11, 10.",
+          "phu_de": "Bước 3: lập bảng. Số vở theo lý thuyết $2x + y$: 15, 14, 13, 12, 11, 10.",
+          "xoa": true,
+          "hien": [
+            {"loai": "nhan", "chu": "Bước 3 · lập bảng", "mau": "xanh"},
+            {"loai": "bang", "hang": [
+              ["x", "0", "1", "2", "3", "4", "5"],
+              ["y", "15", "12", "9", "6", "3", "0"],
+              ["2x+y", "15", "14", "13", "12", "11", "10"],
+              ["M", "12", "12", "12", "12", "11", "10"]
+            ], "khi_dong": ["lập bảng", "được bằng 0", "số vở theo", "@1:chỉ còn"],
+               "to": [[3,1],[3,2],[3,3],[3,4],[0,1],[0,2],[0,3],[0,4],[1,1],[1,2],[1,3],[1,4]], "to_khi": "@1:chỉ còn"}
+          ]
+        },
+        {
+          "doc": "Nhưng số vở thực nhận M bị chặn ở 12, nên chỉ còn 12, 12, 12, 12, 11, 10.",
+          "phu_de": "Nhưng số vở thực nhận $M$ bị chặn ở 12: còn 12, 12, 12, 12, 11, 10.",
+          "giu_trang": true,
+          "hien": [
+            {"loai": "cot", "gia_tri": [15, 14, 13, 12, 11, 10], "nhan": ["x=0", "x=1", "x=2", "x=3", "x=4", "x=5"], "nguong": 12, "nhan_nguong": "TRẦN 12 QUYỂN", "nguong_khi": "bị chặn"}
+          ]
+        }
+      ]
+    },
+    {
+      "ten": "Kết luận",
+      "buoc": [
+        {
+          "doc": "Vậy có tới 4 phương án cùng được nhiều nhất 12 quyển vở.",
+          "hien": [
+            {"loai": "khung", "chu": "**4 PHƯƠNG ÁN** · nhiều nhất **12 quyển**", "mau": "vang"},
+            {"loai": "the", "cot": 1, "the": [
+              {"icon": "backpack", "chu": "**15** ba lô"},
+              {"icon": "calculator", "chu": "**1** máy tính + **12** ba lô"},
+              {"icon": "calculator", "chu": "**2** máy tính + **9** ba lô"},
+              {"icon": "calculator", "chu": "**3** máy tính + **6** ba lô"}
+            ], "khi_dong": ["@1:15 ba lô", "@1:1 máy tính", "@1:2 máy tính", "@1:3 máy tính"]}
+          ]
+        },
+        {
+          "doc": "15 ba lô. Hoặc 1 máy tính và 12 ba lô. Hoặc 2 máy tính và 9 ba lô. Hoặc 3 máy tính và 6 ba lô.",
+          "hien": []
+        }
+      ]
+    },
+    {
+      "ten": "Nhớ nhé",
+      "buoc": [
+        {
+          "doc": "Mẹo nhớ: điều kiện về quà là giới hạn của người tặng, không phải điều kiện của người mua. Đọc kỹ chữ 5% là ăn trọn nửa điểm.",
+          "hien": [
+            {"loai": "icon", "icon": ["lightbulb"]},
+            {"loai": "chu", "giua": true, "chu": ["Điều kiện về quà = **giới hạn của người tặng**", "không phải điều kiện của người mua"], "khi_dong": ["giới hạn", "không phải"]},
+            {"loai": "khung", "chu": "Đọc kỹ chữ **5%** → ăn trọn 0,5 điểm", "mau": "xanh", "khi": "đọc kỹ"}
+          ]
+        }
+      ]
+    }
+  ],
+  "ket": {
+    "tieu_de": "TOÁN 9 DỄ HIỂU",
+    "chu": "Theo dõi để xem lời giải các câu khó trong đề Sở tiếp theo",
+    "nut": "Theo dõi ngay",
+    "doc": "Theo dõi kênh để xem lời giải các câu khó tiếp theo nhé."
+  }
+}

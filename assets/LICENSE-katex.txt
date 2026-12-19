@@ -1,0 +1,1 @@
+KaTeX (https://katex.org) — MIT License, Copyright (c) 2013-2020 Khan Academy and other contributors.

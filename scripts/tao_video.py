@@ -149,7 +149,7 @@ def edge(text, voice, toc_do, ra_mp3):
 
 
 def vieneu_py():
-    """python có cài vieneu: biến VGT_VIENEU_PY → venv của skill → ~/websites/vieneu-tts/.venv"""
+    """python có cài vieneu: biến VGT_VIENEU_PY → venv của skill → ~/.cache/vieneu/venv"""
     ung = [os.environ.get("VGT_VIENEU_PY"), sys.executable, str(Path.home() / ".cache/vieneu/venv/bin/python")]
     for py in ung:
         if py and Path(py).exists() and subprocess.run([py, "-c", "import vieneu"], capture_output=True).returncode == 0:
